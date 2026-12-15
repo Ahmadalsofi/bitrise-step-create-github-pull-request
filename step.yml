@@ -4,6 +4,7 @@ summary: |
   Creates a pull request on GitHub with the specified details.
 description: |
   This step creates a pull request on GitHub using the provided branch names, title, body, and GitHub token.
+  It can open the pull request as a draft and add labels that exist in the repository.
 website: https://github.com/Ahmadalsofi/bitrise-step-create-github-pull-request
 source_code_url: https://github.com/Ahmadalsofi/bitrise-step-create-github-pull-request
 support_url: https://github.com/Ahmadalsofi/bitrise-step-create-github-pull-request/issues
@@ -68,6 +69,33 @@ inputs:
       description: "Enter the name of the GitHub repository where the pull request will be created. Make sure to include both the organization name and the repository name."
       is_expand: true
       is_required: true
+      is_sensitive: false
+  - is_draft: "false"
+    opts:
+      title: "Draft"
+      summary: "Open the pull request as a draft."
+      description: |-
+        Set to `true` to open the pull request as a draft, or `false` to open a normal pull request.
+        The repository must support draft pull requests.
+      value_options:
+        - "true"
+        - "false"
+      is_expand: true
+      is_required: true
+      is_sensitive: false
+  - labels: ""
+    opts:
+      title: "Labels"
+      summary: "Labels to add to the pull request, separated by commas."
+      description: |-
+        For example: `release, blocker`. Leave empty to add no labels.
+
+        The step reads the repository's labels and adds the requested ones that exist there
+        (upper and lower case don't matter). Labels the repository doesn't have are skipped
+        with a warning; the step never creates new labels. If labels can't be added, the step
+        prints a warning and still succeeds, because the pull request is already open.
+      is_expand: true
+      is_required: false
       is_sensitive: false
 
 outputs:
